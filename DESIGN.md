@@ -562,7 +562,7 @@ The homepage is a landing page, not a menu. Itemised cards live on `/menu/`.
 | Page | Contains |
 |---|---|
 | `/` | Hero, specials chalkboard, the **eight** section cards, contact |
-| `/menu/` | All items, grouped under their eight sections. `46 dishes across 8 sections` count under the intro |
+| `/menu/` | All items, grouped under their eight sections |
 | `/<section>/` | One section's header and its own items. Still a valid drill-in |
 | `/specials/` | The specials section's own page (see below) |
 | `/events/` | The events section's own page (see below) |

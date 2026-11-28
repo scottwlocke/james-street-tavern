@@ -1236,18 +1236,7 @@ a.card:hover .card-cta::after {
   border-bottom: 3px solid var(--border-wood);
 }
 
-/* Full-menu page — item total sits under the intro, and the section header
-   carries the "See the full menu" button on the homepage. */
-.menu-count {
-  margin-top: var(--space-sm);
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
+/* The section header carries the "See the full menu" button on the homepage. */
 .section-header .btn {
   margin-top: var(--space-lg);
 }
