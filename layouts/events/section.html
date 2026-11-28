@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <section class="section">
+    <div class="container">
+      {{ partial "breadcrumb.html" . }}
+      <div class="section-header">
+        {{- with .Params.kicker }}
+          <span class="section-kicker">{{ . }}</span>
+        {{ end }}
+        <h1 class="section-title">{{ .Title }}</h1>
+        {{- with .Params.description }}
+          <p class="section-intro">{{ . }}</p>
+        {{ end }}
+      </div>
+
+      {{ with .Content }}
+        <div class="section-intro">{{ . }}</div>
+      {{ end }}
+
+      {{ if .Pages }}
+        <div class="menu-grid">
+          {{ partial "menu-grid-items.html" .Pages.ByWeight }}
+        </div>
+      {{ else }}
+        <p class="menu-desc">No events are listed yet. Check back soon.</p>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

@@ -127,14 +127,14 @@ enableGitInfo = true
   homeTitle = "James Street Tavern | Wings, Pizza & Burgers in Monroeville"
   homeDescription = "James Street Tavern is a neighborhood bar and kitchen in Monroeville, PA serving jumbo whole wings, pizza, burgers, hoagies and cold beer. Come hungry, leave happy."
 
-  # ---- Sections that are NOT part of the menu (§4 Chalkboard Panel) ----
+  # ---- Sections that are NOT part of the menu ----
   # Read by layouts/partials/menu-sections.html, which is the single source
   # of truth for the section list behind the homepage card grid, the mobile
-  # drawer and the Full Menu page. Specials are offers rather than dishes, so
-  # they stay out of all three while still being ordinary content in
-  # content/specials/. Add a slug here to opt a section out; nothing else
-  # needs to change.
-  nonMenuSections = ["specials"]
+  # drawer and the Full Menu page. Specials are offers rather than dishes and
+  # events are happenings rather than menu categories, so both stay out of all
+  # three while remaining ordinary content in content/specials/ and
+  # content/events/. Add a slug here to opt a section out of the menu list.
+  nonMenuSections = ["specials", "events"]
 
   # ---- Menu section grid ----
   menuKicker = "The Chalkboard"

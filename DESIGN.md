@@ -479,17 +479,17 @@ the rotator stops advancing for real readers and looks broken — see §11.
 ### Navigation
 - Sticky top bar on dark wood or semi-transparent
 - Gold underline on active link
-- **The bar carries three links and no disclosure panel**: `Logo / Specials /
-  Full Menu / Contact`. The `Menu` dropdown was removed — nine inline links or a
-  dropdown panel were both worse than routing through `Full Menu`, which already
-  opens the itemised board (§7) with every section on it.
-- **`Specials` is a peer control in the bar.** It is not a category of food, so
-  it sits alongside `Full Menu` rather than among the sections; putting it in a
-  section list would also undo the decision that keeps specials out of the menu
-  listings (§6, `nonMenuSections`). `Full Menu` is the itemised board (§7). The
-  link carries `aria-current="page"` on `/specials/` **and on each offer's
-  page**, so the control stays marked while the visitor is anywhere in that
-  section.
+- **The bar carries four links and no disclosure panel**: `Logo / Specials /
+  Events / Full Menu / Contact`. The `Menu` dropdown was removed — nine inline
+  links or a dropdown panel were both worse than routing through `Full Menu`,
+  which already opens the itemised board (§7) with every section on it.
+- **`Specials` and `Events` are peer controls in the bar.** Neither is a
+  category of food, so they sit alongside `Full Menu` rather than among the
+  sections; putting either in a section list would also undo the decision that
+  keeps them out of the menu listings (§6, `nonMenuSections`). `Full Menu` is the
+  itemised board (§7). Each link carries `aria-current="page"` on its own
+  section page **and on every page inside it**, so the control stays marked
+  while the visitor is anywhere in that section.
 - Mobile: full-width drawer with chalkboard background, opening with a `Menu`
   heading above the section list. Because the desktop bar no longer lists
   sections, this drawer is one of only three places they appear — with the
@@ -505,10 +505,10 @@ the rotator stops advancing for real readers and looks broken — see §11.
 - **A dish page used to carry a single-link chalk kicker** (`<a
   class="section-kicker">`) up to its section, and that is where the trail now
   comes from. The kicker existed only to give a dish page a route back to its
-  section, because the top bar offers just Specials / Full Menu / Contact and
-  the section list lives in the drawer hidden above 1024px. The trail's middle
-  crumb is that same link *plus* a Home level, so keeping both stacked two
-  identical section links in one column and read as a mistake. The kicker is
+  section, because the top bar offers just Specials / Events / Full Menu /
+  Contact and the section list lives in the drawer hidden above 1024px. The
+  trail's middle crumb is that same link *plus* a Home level, so keeping both
+  stacked two identical section links in one column and read as a mistake. The kicker is
   gone from dish pages; section pages keep theirs as a plain `<span>`.
 - **The trail is navigation, not an eyebrow**, so it is set in the body sans at
   the small/caption size in honey oak — not in Permanent Marker. §3 rations the
@@ -524,8 +524,8 @@ the rotator stops advancing for real readers and looks broken — see §11.
 `params.nonMenuSections`, and it is the **only** source for the section list.
 Three surfaces read it: the homepage card grid (`sections-grid.html`), the
 mobile drawer (`nav.html`), and the Full Menu page (`full-menu.html`). The
-desktop top bar carries only Specials / Full Menu / Contact, and the footer holds
-contact details rather than a section list, so neither repeats it.
+desktop top bar carries only Specials / Events / Full Menu / Contact, and the
+footer holds contact details rather than a section list, so neither repeats it.
 
 Opt a section out by adding its slug to `nonMenuSections` in `hugo.toml`. Never
 filter `.Site.Sections` inline at a call site — that is how a specials section
@@ -565,6 +565,7 @@ The homepage is a landing page, not a menu. Itemised cards live on `/menu/`.
 | `/menu/` | All items, grouped under their eight sections. `46 dishes across 8 sections` count under the intro |
 | `/<section>/` | One section's header and its own items. Still a valid drill-in |
 | `/specials/` | The specials section's own page (see below) |
+| `/events/` | The events section's own page (see below) |
 
 Each `.menu-section` on `/menu/` carries `id="<section>"`, so `/menu/#pizza`
 deep-links work. No extra scroll offset is needed for those — `html`'s
@@ -611,6 +612,14 @@ of the **menu listing** surfaces by `nonMenuSections`. Those are different
 things: a menu listing is the homepage grid and the `/menu/` board, where a
 special would read as a permanent ninth category. A dedicated top-level link is
 the opposite of a leak — it is the specials' one permanent home.
+
+### Events are standalone too
+Events use the same split: `content/events/` is ordinary content kept out of the
+menu listings by `nonMenuSections`, with a permanent link in the top bar and the
+drawer. `layouts/events/section.html` renders its own header and its pages as
+cards, ordered by weight; an empty section says so instead of shipping a blank
+grid. There is no homepage rotator — the one-at-a-time device belongs to
+specials alone.
 
 ---
 

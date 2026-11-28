@@ -88,6 +88,10 @@ Section order on the homepage comes from the `weight` in each section's
 mobile drawer and the Full Menu page while still being ordinary content — it
 drives the homepage chalkboard and its own section page instead.
 
+**Events are standalone too.** `content/events/` is another `nonMenuSections`
+entry with its own section page and a top-level nav link. It starts empty; event
+pages can be added there later without appearing as menu categories.
+
 ---
 
 ## 4. Layout Architecture
@@ -97,16 +101,17 @@ layouts/
 ├── index.html              # Homepage: hero → specials chalkboard → menu sections → contact
 ├── section.html            # A menu section's full listing (e.g. /pizza/)
 ├── specials/section.html   # The Specials section page (its own layout: specials are not a menu section)
+├── events/section.html     # The Events section page (standalone, like specials)
 ├── 404.html
 ├── robots.txt              # Template, NOT static/ — renders the Sitemap: line from baseURL
 ├── _default/
 │   ├── baseof.html         # HTML shell: skip link, head, nav + drawer, <main id="main">, help band, footer, main.js
 │   ├── full-menu.html      # /menu/ — every section via menu-section.html
-│   └── single.html         # One dish / special detail page
+│   └── single.html         # One dish / special / event detail page
 └── partials/
     ├── head.html           # <head>: meta, canonical, OG/Twitter, dns-prefetch, css/style.css
     ├── fonts.html          # @font-face inlined + preloads for the three self-hosted woff2 files
-    ├── nav.html            # Logo + Specials / Full Menu / Contact, plus hamburger + mobile drawer
+    ├── nav.html            # Logo + Specials / Events / Full Menu / Contact, plus hamburger + mobile drawer
     ├── hero.html           # Hero copy + image (assets/ photo, rendered through dish-image.html)
     ├── dish-image.html     # Page bundle photo → fingerprinted WebP widths + JPEG fallback <picture>
     ├── og-image.html       # 1200×630 JPEG share crop for og:image / twitter:image
@@ -168,9 +173,10 @@ static/
    indefinitely.
 
 7. **Top bar + hamburger drawer (per DESIGN.md).**
-   On **desktop** the bar reads `Logo / Specials / Full Menu / Contact`.
-   `Full Menu` opens the itemised board (`/menu/`); the full eight-section list
-   lives in the mobile drawer, not a desktop dropdown. Below **1024px**
+   On **desktop** the bar reads `Logo / Specials / Events / Full Menu / Contact`.
+   `Full Menu` opens the itemised board (`/menu/`); the full eight-section menu
+   list lives in the mobile drawer alongside Specials and Events, not a desktop
+   dropdown. Below **1024px**
    `.nav-links` (the whole desktop bar) is hidden and a 44px
    hamburger appears, opening a full-canvas drawer sliding from the right below
    the sticky nav bar (`min-height: 68px` + 2px border ≈ 70px). The drawer
@@ -219,7 +225,7 @@ static/
 | `menuKicker` / `menuTitle` / `menuIntro` | The Chalkboard / What's On Today / … |
 | `helpBandText` | Got a big party coming, or a question about catering? Give us a call — we'll sort you out. |
 | `photoGlob` | `photo-*-hero.*` — the asset-naming pattern layouts resolve images by |
-| `nonMenuSections` | `["specials"]` — sections kept out of the card grid, drawer and Full Menu |
+| `nonMenuSections` | `["specials", "events"]` — sections kept out of the card grid, menu drawer and Full Menu |
 | `[[params.hours]]` | Structured hours: one element per **area** (`Bar`, `Kitchen`), each with `groups` of `label` / `days` / `opens` / `closes` (24h). Read by `contact.html` (labelled columns) and `jsonld.html` (schema, deduped on times) |
 | `sections.<name>` | Section blurbs for the card grid, defined for all 8 sections in `weight` order. Precedence is reversed from appearances: a section's own `description` (which covers `summary`) wins — this is the last fallback |
 
