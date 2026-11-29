@@ -299,6 +299,13 @@ knowing before using it:
 **Never style this away.** The photo is not rendered at all, rather than hidden
 with CSS, so there is no `.is-hidden` variant to reach for.
 
+`imagefit = "contain"` is the companion switch for artwork whose edges matter —
+an event flyer, a poster, anything with lettering baked in. It keeps the same
+fixed media boxes but swaps `object-fit: cover` for `contain`, drops the warm
+photo grade, and cancels the card hover zoom, so no edge of the asset is cropped
+at any state. The wood fill becomes letterboxing. Dish photography stays on the
+default `cover`; this is for flat art, not food.
+
 ### Responsive dish photography
 
 Dish photographs are **large PNG/JPEG originals** (45 files, ~20 MB total), and
@@ -966,6 +973,7 @@ are separate entries, never buried in prose.
 | `card-hover` | `a.card:hover` | `{elev.hover}` + 3px lift (§9) |
 | `card-media` | `.card-media`, `.card-media-empty` | 16:10, wood fill, warm grade |
 | `card-no-art` | `.card.is-text` | No media block, `align-self: start` — `showimage = false` dish |
+| `image-fit` | `.card-media.is-contain img`, `.detail-media.is-contain img` | `imagefit = "contain"`; full artwork visible, no warm grade or hover zoom |
 | `detail-panel` | `.detail-panel` | `{colors.panel}`, `{elev.rest}` |
 | `contact-card` | `.contact-card` | `{colors.panel}`, `{elev.rest}` |
 | `contact-map` | `.contact-map` | `{rounded.md}`, desaturated iframe |

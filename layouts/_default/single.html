@@ -1,5 +1,6 @@
 {{ define "main" }}
   {{ $image := "" }}
+  {{ $imagefit := .Params.imagefit }}
   {{- /* `showimage = false` skips the lookup entirely. Unlike menu-card.html
          there is no empty state to fall back to here: .detail-media is dropped
          from the markup rather than kept as a bare wood box, because a 5fr
@@ -35,7 +36,7 @@
                  container with a 64px gap, so 5/12 of 1056 ≈ 440px on desktop.
                  At 1024px and below the grid collapses to one column
                  (§16), where the image is the full content width. */ -}}
-          <div class="detail-media">
+          <div class="detail-media{{ if eq $imagefit "contain" }} is-contain{{ end }}">
             {{- /* This is the LCP element on every dish page, so it is not
                    lazy-loaded and is given fetchpriority="high" — a lazy image
                    that happens to be the largest paint on the page delays the

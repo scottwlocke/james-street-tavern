@@ -1319,6 +1319,22 @@ a.card:hover .card-cta::after {
   filter: saturate(0.9) brightness(0.9) sepia(0.1);
 }
 
+/* Artwork such as an event flyer carries its own lettering, so cover would crop
+   the edges of the message. `imagefit = "contain"` opts a page into showing the
+   whole asset inside the fixed media box; the wood fill becomes letterboxing.
+   The warm photo grade is dropped so baked-in copy stays legible, and the card
+   hover zoom is disabled for the same reason. */
+.card-media.is-contain img,
+.detail-media.is-contain img {
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
+a.card:hover .card-media.is-contain img {
+  transform: none;
+}
+
 .detail-panel {
   background-color: var(--panel);
   background-image: var(--noise);

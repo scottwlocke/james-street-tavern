@@ -32,7 +32,7 @@
        bottoms in the row for no hole in the card. */ -}}
 <a class="card{{ if not $image }} is-text{{ end }}" href="{{ $item.RelPermalink }}">
   {{- with $image }}
-    <div class="card-media">
+    <div class="card-media{{ if eq $item.Params.imagefit "contain" }} is-contain{{ end }}">
       {{- /* `sizes` is the card's real width at each of the three grid states
              in §7, not a guess: 3 columns inside a 1200px container with 40px
              gutters and 24px gaps is 357px; 2 columns at 769–1024px with 24px
