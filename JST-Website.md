@@ -47,10 +47,10 @@ strategy, §17 component inventory, §18 do's and don'ts, §19 iteration guide.
 - Each menu section is a top-level folder under `content/` (e.g. `content/pizza/`).
 - Each section has a `_index.md` whose `title` becomes the homepage section heading; a `weight` controls section order, and each section bundle also carries its card artwork as an SVG (`content/pizza/photo-pizza-hero.svg`).
 - Every menu item is a page bundle — `content/<section>/<item>/index.md` plus its
-  image `content/<section>/<item>/photo-<slug>-hero.png` (DESIGN.md §12 naming). The
+  image `content/<section>/<item>/photo-<slug>-hero.*` (DESIGN.md §12 naming). The
   layout auto-detects the image via `.Resources.GetMatch` on the `photoGlob` site
   param. Bundling is required: a flat `<item>.md` has no resources, so its `<img>`
-  is silently skipped. **All 46 items are bundles today.**
+  is silently skipped. **All 45 items are bundles today.**
 - Item front matter (TOML):
   ```toml
   +++
@@ -63,11 +63,11 @@ strategy, §17 component inventory, §18 do's and don'ts, §19 iteration guide.
 - The homepage renders every menu section via `layouts/partials/menu-sections.html`
   (the single source of truth for the section list), in `weight` order.
 
-**Current menu (8 sections, 46 items):**
+**Current menu (8 sections, 45 items):**
 
 | Section | Items | Weight | Notes |
 | --- | --- | --- | --- |
-| **Pizza** | 5 | 10 | Organised **by size** (`large`, `medium`, `small`) + `toppings` + `ultimate-pepperoni` |
+| **Pizza** | 4 | 10 | Organised **by size** (`large`, `medium`, `small`) + `toppings` |
 | **Wings** | 5 | 20 | Plus `wing-flavors` |
 | **Appetizers** | 12 | 30 | |
 | **Burgers** | 3 | 40 | |

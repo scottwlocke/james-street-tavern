@@ -1,10 +1,10 @@
 {{- /* Responsive image derivatives for a dish photograph, as a dict for the
        caller to place.
 
-       Why this exists: the 46 dish photos are 1600×1000 PNG at ~208 KB, but the
+       Why this exists: the dish photos are large PNG/JPEG originals, but the
        largest slot they ever fill is .detail-media at ~440px wide (§7 — 5fr of
-       a 1200px container), and a card fills ~357px. So the 1600px original was
-       being served into a 440px box: about 3.6× oversized.
+       a 1200px container), and a card fills ~357px. Serving the source into that
+       box would be wasteful, so only resized derivatives ship.
 
        Measuring the same photo through Hugo Pipes:
 
@@ -65,8 +65,8 @@
   {{- $page := .page -}}
   {{- $glob := $page.Site.Params.photoGlob | default "photo-*-hero.*" -}}
   {{- /* Only the page's own bundle is consulted, so a page can resolve nothing
-         but its own file — there is no global glob that could hand all 46
-         dishes the same first match. The eight section bundles carry artwork
+         but its own file — there is no global glob that could hand every
+         dish the same first match. The eight section bundles carry artwork
          under the same photoGlob but it is SVG, and this partial is raster-only
          (see above), so the vector is skipped here rather than rasterised. */ -}}
   {{- with $page.Resources.GetMatch $glob -}}

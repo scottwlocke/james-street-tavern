@@ -31,7 +31,7 @@ Confirmed:
 
 - Informational by design. No online ordering, no reservations, no accounts, no delivery integration.
 - Footer and nav links that still point to `#` are known placeholders awaiting real URLs — deliberate and tracked, not a defect.
-- The menu is published as structured content: 8 menu sections, 46 items, plus 2 specials held outside the menu.
+- The menu is published as structured content: 8 menu sections, 45 items, plus 2 specials held outside the menu.
 - Bar and Kitchen hours are currently recorded as identical. `hugo.toml` flags this as worth confirming against the real roster rather than assuming it — an undecided fact, not an established one.
 
 Open decisions:
@@ -46,7 +46,7 @@ Open decisions:
 
 ## Evidence on Hand
 
-- 46 dish photographs, one per menu item, as page-bundle resources under `content/`; homepage hero photograph at `assets/images/photo-tavern-hero.jpg`.
+- 45 dish photographs, one per menu item, as page-bundle resources under `content/`; homepage hero photograph at `assets/images/photo-tavern-hero.jpg`.
 - The complete menu with prices written as `$12.00`-style strings throughout `content/`.
 - Two specials: Monday Night Wings and Taco Tuesday, in `content/specials/`.
 - Address, split schema.org address parts, coordinates, phone, email and opening hours in `hugo.toml` `[params]`.

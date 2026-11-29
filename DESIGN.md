@@ -256,11 +256,11 @@ same.
 
 ### `showimage` opts a dish out of its photo
 
-Every menu item carries a `showimage` boolean in front matter. `true` is the
-current state of all 46; set it to `false` to keep a dish but drop its
-photograph. The rule is opt-out, so an item with no `showimage` at all still
-shows its photo — a new item or a one-off page cannot accidentally lose its art
-by omission. `layouts/partials/show-image.html` owns that decision and both call
+Every menu item carries a `showimage` boolean in front matter. Most are
+currently `false`; set it to `true` to show a dish's photograph. An item with no
+`showimage` at all still shows its photo — a new item or a one-off page cannot
+accidentally lose its art by omission. `layouts/partials/show-image.html` owns
+that decision and both call
 sites read it, so the card and the detail page can never disagree.
 
 Turning it off is a display decision, not a deletion. Three consequences worth
@@ -290,7 +290,7 @@ knowing before using it:
 - **The originals no longer ship at all.** Page resources are published
   whatever the templates do with them, so `showimage = false` used to leave the
   1600×1000 PNG in the build output — 9.35 MB of files no `<img>` referenced,
-  on top of the derivatives. The 46 sources live beside their `index.md`, but
+  on top of the derivatives. The sources live beside their `index.md`, but
   every menu section's `_index.md` sets `[cascade.build] publishResources =
   false`, so nothing publishes them verbatim and an opted-out dish contributes
   nothing to `public/`. `showimage = false` still suppresses the four derived
@@ -301,13 +301,13 @@ with CSS, so there is no `.is-hidden` variant to reach for.
 
 ### Responsive dish photography
 
-Every dish photograph is a **1600×1000 PNG at ~208 KB**, and the largest box it
-ever fills is `.detail-media` at ~440px wide (§7 — 5fr of a 1200px container).
-A card fills ~357px. So the sources are roughly 3.6× larger than any slot needs,
-and at 46 of them they accounted for 93% of the site's 10.1 MB.
+Dish photographs are **large PNG/JPEG originals** (45 files, ~20 MB total), and
+the largest box any of them fills is `.detail-media` at ~440px wide (§7 — 5fr of
+a 1200px container). A card fills ~357px. The sources are far larger than any
+slot needs, which is why they only ever ship as resized derivatives.
 
 **The sources live in each item's own page bundle —
-`content/<section>/<slug>/photo-<slug>-hero.png`.** `dish-image.html` resolves
+`content/<section>/<slug>/photo-<slug>-hero.*`.** `dish-image.html` resolves
 them with `$page.Resources.GetMatch photoGlob`, so a page can only ever find its
 own file. A bundle resource is published verbatim whether or not a template
 uses it, so each menu section's `_index.md` sets `[cascade.build]

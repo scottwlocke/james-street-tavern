@@ -129,7 +129,7 @@ per-item construction in `layouts/partials/jsonld-menuitem.html`.
 | Node | Where |
 | --- | --- |
 | `Restaurant` | every non-404 page |
-| `Menu` / `MenuSection` / `MenuItem` | `/menu/` (8 sections, 46 items) and the 8 section pages |
+| `Menu` / `MenuSection` / `MenuItem` | `/menu/` (8 sections, 45 items) and the 8 section pages |
 | `BreadcrumbList` | the 58 pages below the home page |
 
 Design decisions worth keeping:
@@ -168,7 +168,7 @@ the hours a crawler parses cannot drift:
 | `geo` | `params.latitude` / `params.longitude` |
 | `priceRange`, `servesCuisine` | `params.priceRange` / `params.servesCuisine` |
 | `openingHoursSpecification` | `params.hours` (24h `HH:MM`, `days` as the schema.org enum) |
-| 46 × `MenuItem` name + price | `price` in each item's front matter |
+| 45 × `MenuItem` name + price | `price` in each item's front matter |
 | Section grouping | `menu-sections.html` |
 | `logo`, `image` | `assets/images/photo-*-hero.*` + `images/jst-logo.png` |
 
