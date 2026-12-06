@@ -22,7 +22,7 @@
        the argument is gone. */ -}}
 {{ $blurb := partial "blurb.html" $page }}
 
-<a class="card" href="{{ $page.RelPermalink }}">
+<a class="card card-section" href="{{ $page.RelPermalink }}">
   <div class="card-media">
     {{ with $image }}
       <img src="{{ . }}" width="{{ $w }}" height="{{ $h }}" alt="" loading="lazy" aria-hidden="true">

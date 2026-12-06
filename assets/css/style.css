@@ -1142,6 +1142,13 @@ body.nav-open {
               border-color var(--duration) var(--easing);
 }
 
+.card-section {
+  background-color: var(--table-top);
+  background-image: var(--noise), url("{{ .woodTile }}");
+  background-blend-mode: overlay, normal;
+  background-repeat: repeat, repeat;
+}
+
 a.card:hover {
   transform: translateY(-3px);   /* §9 subtle lift */
   box-shadow: var(--shadow-lift);
