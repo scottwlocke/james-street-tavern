@@ -165,5 +165,11 @@
        versioning rule AGENTS.md states for the stylesheet is unchanged.
 
        DESIGN.md is the only design spec. */ -}}
-{{- $css := resources.Get "css/style.css" | minify | fingerprint "sha256" -}}
+{{- /* The dark-wood tile is referenced from the stylesheet by the nav bar and
+       the footer, so its fingerprinted URL is injected before the CSS is
+       minified and fingerprinted in turn. A hardcoded /images/… path would
+       either need the tile in static/ — where it keeps the same URL forever —
+       or drift from the fingerprinted copy the CSS actually means. */ -}}
+{{- $woodTile := resources.Get "images/dark-wood-tile.jpg" | fingerprint "sha256" -}}
+{{- $css := resources.Get "css/style.css" | resources.ExecuteAsTemplate "css/style.css" (dict "woodTile" $woodTile.RelPermalink) | minify | fingerprint "sha256" -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
