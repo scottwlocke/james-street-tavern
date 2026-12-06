@@ -50,6 +50,16 @@
       </ul>
     </nav>
 
+    {{- /* Mirror crest at the end of the desktop bar, after Contact. It is a
+           decorative duplicate: the left crest is the accessible home link, so
+           this one is kept out of the tab order and the accessibility tree
+           rather than announcing the same destination twice. Hidden below
+           1024px, where the drawer replaces the desktop links. */ -}}
+    <a href="{{ $home }}" class="logo logo-end" tabindex="-1" aria-hidden="true">
+      <img class="logo-img" src="{{ "images/jst-logo.png" | relURL }}"
+           width="287" height="265" alt="" decoding="async">
+    </a>
+
     <button class="nav-toggle" type="button" aria-label="Toggle menu"
             aria-expanded="false" aria-controls="mobile-nav">
       <span class="nav-toggle-bar"></span>

@@ -427,6 +427,14 @@ h3 {
   max-width: 100%;
 }
 
+/* Mirror crest at the far end of the desktop bar. It has to drop the left
+   crest's auto right margin, or the two auto margins would split the free
+   space and pull it off the right edge. */
+.logo-end {
+  margin-right: calc(-1 * var(--space-sm));
+  margin-left: 0;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -1158,6 +1166,26 @@ body.nav-open {
   background-repeat: repeat, repeat;
 }
 
+.card-section {
+  border: 2px solid var(--chalk-gold);
+}
+
+.card-grid a.card-section:hover {
+  border-color: var(--chalk-gold);
+}
+
+.full-menu .menu-grid .card,
+.menu-page .menu-grid .card,
+.events-page .menu-grid .card {
+  border: 2px solid var(--chalk-gold);
+}
+
+.full-menu .menu-grid a.card:hover,
+.menu-page .menu-grid a.card:hover,
+.events-page .menu-grid a.card:hover {
+  border-color: var(--chalk-gold);
+}
+
 a.card:hover {
   transform: translateY(-3px);   /* §9 subtle lift */
   box-shadow: var(--shadow-lift);
@@ -1396,6 +1424,11 @@ a.card:hover .card-media.is-contain img {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-warm);
   padding: var(--space-2xl);
+}
+
+.event-page .detail-media,
+.event-page .detail-panel {
+  border: 2px solid var(--chalk-gold);
 }
 
 .detail-panel .menu-header {
@@ -1703,36 +1736,21 @@ a.card:hover .card-media.is-contain img {
   color: var(--honey-oak);
 }
 
-/* Space-between puts the crest-and-address block hard left and the phone and
-   email hard right on desktop. flex-wrap is most of the responsive story:
-   below roughly 640px the two no longer share a line and the links drop beneath,
-   so this needs no breakpoint of its own. */
+/* The crest and the three contact lines share one row, centred on each other.
+   The details column has a preferred width so a narrow phone drops it beneath
+   the crest rather than squeezing the address into a two-word column. */
 .footer-contact {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-lg) var(--space-xl);
   margin-bottom: var(--space-lg);
-}
-
-/* The crest and the address as one block. align-items: center is the whole of
-   "the address centred next to the logo" — the address sits on the crest's
-   vertical midline rather than hanging off its top edge. It wraps too, so on a
-   narrow phone the address drops below the crest instead of squeezing into a
-   two-word column beside an 88px image. */
-.footer-brand {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
-  min-width: 0;
 }
 
 /* §4 — height comes off the same --logo-clear knob as the nav crest, and the
    intrinsic width/height attributes let the browser derive the ratio and reserve
    the box with no layout shift. flex: 0 0 auto stops the shrink that would
-   otherwise squash the crest once the address starts wrapping. */
+   otherwise squash the crest. */
 .footer-logo {
   display: block;
   flex: 0 0 auto;
@@ -1740,38 +1758,25 @@ a.card:hover .card-media.is-contain img {
   width: auto;
 }
 
-/* §11 — now a directions link, so it carries the same 44px target as the phone
-   and email beside it. Colour matches those links (beer foam, gold on hover)
-   rather than the base gold, so the footer keeps one link treatment. */
-.footer-address {
-  display: inline-flex;
+.footer-logo-end {
+  margin-left: auto;
+}
+
+.footer-details {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-details a {
+  display: flex;
   align-items: center;
-  min-height: 44px;
+  line-height: 1.5;
   color: var(--beer-foam);
 }
 
-.footer-address:hover {
-  color: var(--chalk-gold);
-}
-
-.footer-contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
-}
-
-/* §11 — 44px touch target, the same floor .footer-col a used to carry. The
-   address beside them is a directions link too now, and carries its own target
-   in .footer-address. */
-.footer-contact-links a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--beer-foam);
-}
-
-.footer-contact-links a:hover {
+.footer-details a:hover {
   color: var(--chalk-gold);
 }
 
@@ -1793,6 +1798,11 @@ a.card:hover .card-media.is-contain img {
      hide here; .nav-menu and .nav-utility were removed along with their markup.
      #mobile-nav is the section-by-section list on these widths. */
   .nav-links {
+    display: none;
+  }
+
+  .logo-end,
+  .footer-logo-end {
     display: none;
   }
 

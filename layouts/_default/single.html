@@ -18,7 +18,7 @@
     {{ end }}
   {{ end }}
 
-  <section class="section">
+  <section class="section{{ if eq .Section "events" }} event-page{{ end }}">
     <div class="container">
       {{- /* The breadcrumb replaces the old single-link chalk kicker here. That
              kicker existed for one reason: a dish page had no route back up to

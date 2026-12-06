@@ -34,11 +34,8 @@
          deep-link target. */ -}}
   <div class="footer-bottom">
     <div class="footer-contact">
-      {{- /* The crest and the address as one left-hand block, the phone and
-             email still hard right. The address is a sibling of the image, not
-             a child of a link, so "centred next to the logo" is just
-             `align-items: center` on .footer-brand — the address line sits on
-             the crest's vertical midline instead of hanging off its top edge.
+      {{- /* The crest sits inline with the three contact lines, which stack
+             beside it and stay vertically centred on the crest.
 
              `alt=""` here, unlike the nav's mandated alt (§4). The crest bakes
              the wordmark and "Monroeville, PA" into the artwork, and in the
@@ -52,15 +49,13 @@
              recoloured in CSS. That means it sits on --table-top rather than
              --chalkboard, a darker field than the low contrast §4 accepts on
              the nav — see the note added to §4. */ -}}
-      <div class="footer-brand">
-        <img class="footer-logo" src="{{ "images/jst-logo.png" | relURL }}"
-             width="287" height="265" alt="" aria-hidden="true" decoding="async">
+      <img class="footer-logo" src="{{ "images/jst-logo.png" | relURL }}"
+           width="287" height="265" alt="" aria-hidden="true" decoding="async">
+      <div class="footer-details">
         {{- with .Site.Params.address }}
-          <a class="footer-address" href="{{ printf "https://www.google.com/maps/dir/?api=1&destination=%s" (. | urlquery) }}"
+          <a href="{{ printf "https://www.google.com/maps/dir/?api=1&destination=%s" (. | urlquery) }}"
              target="_blank" rel="noopener" aria-label="Get directions to {{ $.Site.Title }} on Google Maps">{{ . }}</a>
         {{- end }}
-      </div>
-      <div class="footer-contact-links">
         {{- with .Site.Params.phone }}
           <a href="tel:{{ replaceRE "[^0-9+]" "" . }}">{{ . }}</a>
         {{- end }}
@@ -68,6 +63,11 @@
           <a href="mailto:{{ . }}">{{ . }}</a>
         {{- end }}
       </div>
+      {{- /* Mirror crest, right-aligned like the header duplicate. Decorative,
+             so it stays out of the accessibility tree. Hidden on widths where
+             the header drops its own mirror crest. */ -}}
+      <img class="footer-logo footer-logo-end" src="{{ "images/jst-logo.png" | relURL }}"
+           width="287" height="265" alt="" aria-hidden="true" decoding="async">
     </div>
     <p class="footer-copy">&copy; {{ now.Year }} {{ .Site.Title }}. Come hungry, leave happy.</p>
   </div>
