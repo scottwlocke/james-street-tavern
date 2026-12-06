@@ -1324,7 +1324,7 @@ a.card:hover .card-cta::after {
   margin: 0;
 }
 
-.full-menu .menu-desc {
+.menu-grid .menu-desc {
   background-color: var(--table-top);
   background-image: var(--noise), url("{{ .woodTile }}");
   background-blend-mode: overlay, normal;
