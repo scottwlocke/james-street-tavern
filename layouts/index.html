@@ -1,15 +1,21 @@
 {{ define "main" }}
   {{ partial "hero.html" . }}
 
-  {{ partial "divider.html" . }}
+  <div class="section-divider-rule-top">
+    {{ partial "divider.html" . }}
+  </div>
 
   {{ partial "specials.html" . }}
 
-  {{ partial "divider.html" . }}
+  <div class="section-divider-rule">
+    {{ partial "divider.html" . }}
+  </div>
 
   {{ partial "sections-grid.html" . }}
 
-  {{ partial "divider.html" . }}
+  <div class="section-divider-rule section-divider-rule-top">
+    {{ partial "divider.html" . }}
+  </div>
 
   {{ partial "contact.html" . }}
 {{ end }}
