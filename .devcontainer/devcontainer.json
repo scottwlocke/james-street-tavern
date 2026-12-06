@@ -45,7 +45,8 @@
 				"DavidAnson.vscode-markdownlint",
 				"ms-python.python",
 				"Continue.continue",
-				"github.vscode-github-actions"
+				"github.vscode-github-actions",
+				"ms-azuretools.vscode-containers"
 			]
 		}
 	},
