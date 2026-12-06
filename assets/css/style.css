@@ -1632,7 +1632,6 @@ a.card:hover .card-media.is-contain img {
   background-blend-mode: overlay, normal;
   background-repeat: repeat, repeat;
   border-top: 2px solid var(--chalk-gold);
-  border-bottom: 2px solid var(--chalk-gold);
   padding-block: var(--space-2xl);
 }
 
