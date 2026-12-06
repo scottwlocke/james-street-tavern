@@ -101,7 +101,32 @@
 
   /* ---- Textures (§8, §13) ---- */
   --chalkboard-gradient: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
+  --wood-dark: #241309;         /* deep barn-wood base — wood-grain backgrounds */
+  --wood-band: linear-gradient(160deg, var(--panel-raised) 0%, #2a170c 55%, #160b05 100%);
   --wood-gradient: linear-gradient(160deg, var(--barn-wood) 0%, var(--panel-raised) 55%, var(--panel) 100%);
+  /* Layered dark wood grain: noise, vertical plank seams, fine horizontal
+     grain. Painted over --wood-dark so a background reads as dark barn wood
+     rather than a flat brown fill. */
+  --wood-surface:
+    var(--noise),
+    repeating-linear-gradient(
+      90deg,
+      rgba(58, 36, 21, 0.72) 0px,
+      rgba(58, 36, 21, 0.72) 3px,
+      transparent 3px,
+      transparent 9px,
+      rgba(0, 0, 0, 0.42) 9px,
+      rgba(0, 0, 0, 0.42) 11px,
+      transparent 11px,
+      transparent 34px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(196, 164, 132, 0.045) 0px,
+      rgba(196, 164, 132, 0.045) 1px,
+      transparent 1px,
+      transparent 7px
+    );
   --string-light-glow: radial-gradient(
     circle at 50% 0%,
     rgba(232, 197, 71, 0.15) 0%,
@@ -226,22 +251,32 @@ h3 {
 
 /* §7 — wood texture between major sections */
 .section-wood {
-  background-color: var(--table-top);
-  background-image:
-    var(--noise),
-    repeating-linear-gradient(
-      90deg,
-      rgba(92, 58, 33, 0.55) 0px,
-      rgba(92, 58, 33, 0.55) 3px,
-      transparent 3px,
-      transparent 9px,
-      rgba(0, 0, 0, 0.22) 9px,
-      rgba(0, 0, 0, 0.22) 11px,
-      transparent 11px,
-      transparent 22px
-    ),
-    var(--wood-gradient);
-  background-blend-mode: overlay, normal, normal;
+  background-color: var(--wood-dark);
+  background-image: var(--wood-surface), var(--wood-band);
+  background-blend-mode: overlay, normal, normal, normal;
+}
+
+/* Full-bleed brass bar between the menu and contact bands. The artwork sits in
+   a transparent 3:1 canvas with the brass between y=204 and y=722; the
+   2736/536 box crops to just beyond those bands, and object-fit keeps the
+   centred elephant filling the viewport width at every size. */
+.section-divider {
+  width: 100%;
+  line-height: 0;
+}
+
+.section-divider picture {
+  display: block;
+  width: 100%;
+}
+
+.section-divider img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2736 / 536;
+  object-fit: cover;
+  object-position: center;
 }
 
 .section-header {
@@ -1111,7 +1146,9 @@ a.card:hover {
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background-color: var(--barn-wood);
+  background-color: var(--wood-dark);
+  background-image: var(--wood-surface);
+  background-blend-mode: overlay, normal, normal;
   overflow: hidden;
 }
 
@@ -1161,17 +1198,9 @@ a.card:hover .card-media img {
   display: block;
   width: 100%;
   height: 100%;
-  background-color: var(--barn-wood);
-  background-image:
-    var(--noise),
-    repeating-linear-gradient(
-      90deg,
-      rgba(196, 164, 132, 0.14) 0px,
-      rgba(196, 164, 132, 0.14) 2px,
-      transparent 2px,
-      transparent 10px
-    );
-  background-blend-mode: overlay, normal;
+  background-color: var(--wood-dark);
+  background-image: var(--wood-surface);
+  background-blend-mode: overlay, normal, normal;
 }
 
 .card-body {
@@ -1308,7 +1337,9 @@ a.card:hover .card-cta::after {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-warm);
-  background-color: var(--barn-wood);
+  background-color: var(--wood-dark);
+  background-image: var(--wood-surface);
+  background-blend-mode: overlay, normal, normal;
   border: 1px solid var(--border-wood);
 }
 
@@ -1506,7 +1537,9 @@ a.card:hover .card-media.is-contain img {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-warm);
-  background-color: var(--barn-wood);
+  background-color: var(--wood-dark);
+  background-image: var(--wood-surface);
+  background-blend-mode: overlay, normal, normal;
 }
 
 .contact-map iframe {
@@ -1571,18 +1604,7 @@ a.card:hover .card-media.is-contain img {
    ============================================ */
 
 .help-band {
-  background-color: var(--barn-wood);
-  background-image:
-    var(--noise),
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.16) 0px,
-      rgba(0, 0, 0, 0.16) 4px,
-      transparent 4px,
-      transparent 20px
-    ),
-    linear-gradient(180deg, var(--barn-wood) 0%, var(--panel-raised) 100%);
-  background-blend-mode: overlay, normal, normal;
+  background-color: var(--chalkboard);
   border-top: 2px solid var(--chalk-gold);
   border-bottom: 2px solid var(--chalk-gold);
   padding-block: var(--space-2xl);
@@ -1594,6 +1616,13 @@ a.card:hover .card-media.is-contain img {
   justify-content: space-between;
   gap: var(--space-xl);
   flex-wrap: wrap;
+  background-color: var(--wood-dark);
+  background-image:
+    var(--wood-surface),
+    linear-gradient(180deg, #2a170c 0%, var(--wood-dark) 100%);
+  background-blend-mode: overlay, normal, normal, normal;
+  border: 1px solid var(--border-wood);
+  padding: var(--space-xl);
 }
 
 .help-band h2 {

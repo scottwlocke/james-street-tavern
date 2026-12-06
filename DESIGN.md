@@ -632,7 +632,7 @@ specials alone.
 
 ## 8. Texture & Surface Treatments
 
-- **Wood**: high-quality seamless wood grain (dark barn wood preferred)
+- **Wood**: high-quality seamless wood grain (dark barn wood preferred). CSS backgrounds paint a deep `--wood-dark` base under the layered `--wood-surface` grain (noise, plank seams, fine horizontal grain) so a band reads as dark planks, not a flat brown fill.
 - **Chalkboard**: subtle noise + soft edge wear
 - **Paper**: blue-and-white checkered pattern for food containers
 - **Metal**: brushed or slightly aged for hardware accents

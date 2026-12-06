@@ -1,0 +1,26 @@
+{{- /* Full-bleed brass bar between the menu and contact sections. The source is
+       a transparent PNG with its artwork centred and empty bands above and
+       below; the CSS crops those bands with `object-fit: cover` so the bar
+       itself fills the band at any viewport width while the elephant stays
+       centred. WebP derivatives keep the alpha and the payload small, with the
+       fingerprinted original as the fallback, matching the staleness rule the
+       stylesheet and hero photo follow. */ -}}
+{{- with resources.Get "images/brass-bar-divider.png" -}}
+  {{- $img := . -}}
+  {{- $widths := slice 640 1080 1600 2200 2736 -}}
+  {{- $srcset := slice -}}
+  {{- range $widths -}}
+    {{- if le . $img.Width -}}
+      {{- $r := $img.Process (printf "resize %dx webp q82" .) | fingerprint "sha256" -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fallback := $img | fingerprint "sha256" -}}
+  <div class="section-divider" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="100vw">
+      <img src="{{ $fallback.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+           alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
+{{- end -}}
