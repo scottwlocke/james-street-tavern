@@ -1538,6 +1538,12 @@ a.card:hover .card-media.is-contain img {
   min-height: 44px;
 }
 
+.contact-map-note {
+  margin: 0 0 var(--space-md);
+  font-size: 0.95rem;
+  color: var(--honey-oak);
+}
+
 .contact-map {
   border: 1px solid var(--border-wood);
   border-radius: var(--radius-md);
@@ -1594,11 +1600,22 @@ a.card:hover .card-media.is-contain img {
 }
 
 .hours-col p {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  column-gap: var(--space-md);
   font-size: 0.9375rem;
   color: var(--beer-foam);
   opacity: 0.88;
   padding-block: 6px;
   border-bottom: 1px solid var(--border-wood);
+}
+
+.hours-days::after {
+  content: ":";
+}
+
+.hours-time {
+  font-variant-numeric: tabular-nums;
 }
 
 .hours-col p:last-child {

@@ -190,7 +190,7 @@ enableGitInfo = true
   [[params.hours]]
     area = "Bar"
     [[params.hours.groups]]
-      label = "Monday - Friday"
+      label = "Mon-Fri"
       days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
       opens = "15:00"
       closes = "02:00"
@@ -207,7 +207,7 @@ enableGitInfo = true
   [[params.hours]]
     area = "Kitchen"
     [[params.hours.groups]]
-      label = "Monday - Friday"
+      label = "Mon-Fri"
       days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
       opens = "15:00"
       closes = "02:00"
