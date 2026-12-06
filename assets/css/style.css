@@ -251,9 +251,10 @@ h3 {
 
 /* §7 — wood texture between major sections */
 .section-wood {
-  background-color: var(--wood-dark);
-  background-image: var(--wood-surface), var(--wood-band);
-  background-blend-mode: overlay, normal, normal, normal;
+  background-color: var(--table-top);
+  background-image: var(--noise), url("{{ .woodTile }}");
+  background-blend-mode: overlay, normal;
+  background-repeat: repeat, repeat;
 }
 
 /* Full-bleed brass bar between the menu and contact bands. The artwork sits in
