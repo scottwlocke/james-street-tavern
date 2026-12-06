@@ -16,6 +16,11 @@
   </main>
 
   {{ partial "help-band.html" . }}
+
+  {{- if .IsHome }}
+    {{ partial "divider.html" . }}
+  {{- end }}
+
   {{ partial "footer.html" . }}
 
   {{- /* Also served through the asset pipeline with a content fingerprint —
