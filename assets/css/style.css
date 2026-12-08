@@ -1390,7 +1390,7 @@ a.card:hover .card-cta::after {
   background-color: var(--wood-dark);
   background-image: var(--wood-surface);
   background-blend-mode: overlay, normal, normal;
-  border: 1px solid var(--border-wood);
+  border: 2px solid var(--chalk-gold);
 }
 
 .detail-media img {
@@ -1417,10 +1417,11 @@ a.card:hover .card-media.is-contain img {
 }
 
 .detail-panel {
-  background-color: var(--panel);
-  background-image: var(--noise);
-  background-blend-mode: overlay;
-  border: 1px solid var(--border-wood);
+  background-color: var(--table-top);
+  background-image: var(--noise), url("{{ .woodTile }}");
+  background-blend-mode: overlay, normal;
+  background-repeat: repeat, repeat;
+  border: 2px solid var(--chalk-gold);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-warm);
   padding: var(--space-2xl);
