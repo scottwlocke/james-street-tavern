@@ -150,6 +150,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-clearance);
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  html {
+    overflow-x: hidden;
+  }
 }
 
 body {
@@ -164,6 +171,13 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 img {
@@ -991,7 +1005,6 @@ body.nav-open {
 
 .specials-rotator .chalkboards {
   overflow: clip;
-  overflow-clip-margin: 4rem;
 }
 
 /* All boards that JS has assigned a state to occupy the same cell, so the
@@ -1593,6 +1606,8 @@ a.card:hover .card-media.is-contain img {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-map-note {
@@ -1614,6 +1629,7 @@ a.card:hover .card-media.is-contain img {
 .contact-map iframe {
   display: block;
   width: 100%;
+  max-width: 100%;
   min-height: 420px;
   border: 0;
   /* Keep the map inside the tavern palette */
