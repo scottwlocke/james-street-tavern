@@ -989,6 +989,11 @@ body.nav-open {
   gap: var(--space-xl);
 }
 
+.specials-rotator .chalkboards {
+  overflow: clip;
+  overflow-clip-margin: 4rem;
+}
+
 /* All boards that JS has assigned a state to occupy the same cell, so the
    cross-slide has somewhere to go. A board with no state class stays in
    normal flow and fully visible, which is the fallback: if the rotator is
