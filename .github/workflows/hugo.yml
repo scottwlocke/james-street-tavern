@@ -67,10 +67,10 @@ jobs:
     needs: scan
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.167.0
-      # SHA-256 of hugo_extended_0.167.0_linux-amd64.deb, taken from
-      # hugo_0.167.0_checksums.txt on the v0.167.0 release page.
-      HUGO_SHA256: 2d012c4490248195e2db07e89ce7f76af8bead93233e930bdf3733c53acd3b23
+      HUGO_VERSION: 0.171.2
+      # SHA-256 of hugo_extended_0.171.2_linux-amd64.deb, taken from
+      # hugo_0.171.2_checksums.txt on the v0.171.2 release page.
+      HUGO_SHA256: 26c2469c0e923b784d7c79a13c7e25ccaabf3c719a8ad8cfd5ea4926209dcaf0
     steps:
       - name: Install Hugo CLI (extended)
         run: |
@@ -90,6 +90,13 @@ jobs:
           fetch-depth: 0
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Restore Hugo cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/hugo_cache
+          key: hugo-${{ runner.os }}-${{ env.HUGO_VERSION }}-${{ hashFiles('hugo.toml', 'assets/**', 'content/**') }}
+          restore-keys: |
+            hugo-${{ runner.os }}-${{ env.HUGO_VERSION }}-
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
