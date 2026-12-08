@@ -1,10 +1,10 @@
-{{- /* JSON-LD for the whole site, emitted as one <script> per page.
+{{- /* JSON-LD for the whole site, emitted as one script tag per page.
 
        Everything is assembled as Go maps and handed to `jsonify` once at the
        end. That is deliberate: this site's copy is full of apostrophes and
        ampersands ("What's On Today", "Pepperoni & Cheese Eggrolls"), and
        hand-writing JSON in a template is how that turns into invalid markup or
-       a stray `</script>` terminating the block early. `jsonify` also escapes
+       a stray closing script tag terminating the block early. `jsonify` also escapes
        `&` to \u0026 in the output — that is Go's default HTML-escaping doing
        its job, the JSON still parses back to a literal ampersand, and it is
        what makes the block impossible to break with content.
@@ -259,7 +259,7 @@
 
        Disabling the escaper is safe here because jsonify already escapes `<`
        to \u003c, so the serialised text can never contain a literal `<` and
-       therefore cannot close the <script> element early. */ -}}
+       therefore cannot close the script element early. */ -}}
 {{- with $graph -}}
 <script type="application/ld+json">{{ jsonify . | safeJS }}</script>
 {{- end -}}
