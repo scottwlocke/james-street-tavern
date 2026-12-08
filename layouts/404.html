@@ -11,7 +11,8 @@
                raster PNG that cannot be recoloured in CSS, and that its low
                contrast against the chalkboard is accepted — hence no class that
                filters it. */ -}}
-        <img class="error-logo" src="{{ "images/jst-logo.png" | relURL }}"
+        {{- $logo := resources.Get "images/jst-logo.png" | fingerprint "sha256" -}}
+        <img class="error-logo" src="{{ $logo.RelPermalink }}"
              width="287" height="265"
              alt="{{ .Site.Title }} — {{ default "Monroeville, PA" .Site.Params.location }}"
              decoding="async">

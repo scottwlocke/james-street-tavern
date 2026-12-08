@@ -49,7 +49,8 @@
              recoloured in CSS. That means it sits on --table-top rather than
              --chalkboard, a darker field than the low contrast §4 accepts on
              the nav — see the note added to §4. */ -}}
-      <img class="footer-logo" src="{{ "images/jst-logo.png" | relURL }}"
+      {{- $logo := resources.Get "images/jst-logo.png" | fingerprint "sha256" -}}
+      <img class="footer-logo" src="{{ $logo.RelPermalink }}"
            width="287" height="265" alt="" aria-hidden="true" decoding="async">
       <div class="footer-details">
         {{- with .Site.Params.address }}
@@ -66,7 +67,7 @@
       {{- /* Mirror crest, right-aligned like the header duplicate. Decorative,
              so it stays out of the accessibility tree. Hidden on widths where
              the header drops its own mirror crest. */ -}}
-      <img class="footer-logo footer-logo-end" src="{{ "images/jst-logo.png" | relURL }}"
+      <img class="footer-logo footer-logo-end" src="{{ $logo.RelPermalink }}"
            width="287" height="265" alt="" aria-hidden="true" decoding="async">
     </div>
     <p class="footer-copy">&copy; {{ now.Year }} {{ .Site.Title }}. Come hungry, leave happy.</p>

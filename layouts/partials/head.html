@@ -86,7 +86,10 @@
   {{- end -}}
 {{- end -}}
 {{- if not $ogImage -}}
-  {{- $ogImage = ("images/jst-logo.png" | absURL) -}}
+  {{- with resources.Get "images/jst-logo.png" -}}
+    {{- $logo := . | fingerprint "sha256" -}}
+    {{- $ogImage = $logo.Permalink -}}
+  {{- end -}}
 {{- end -}}
 <meta property="og:image" content="{{ if not (urls.Parse $ogImage).IsAbs }}{{ $ogImage | absURL }}{{ else }}{{ $ogImage }}{{ end }}">
 <meta property="og:image:type" content="{{ cond (hasSuffix (lower $ogImage) ".jpg") "image/jpeg" "image/png" }}">
@@ -123,8 +126,10 @@
 <link rel="canonical" href="{{ .Permalink }}">
 {{- end -}}
 <meta name="theme-color" content="#1A1A1A">
-<link rel="icon" href="{{ "images/jst-logo.png" | relURL }}" type="image/png">
-<link rel="apple-touch-icon" href="{{ "images/jst-logo.png" | relURL }}">
+{{- $favicon := "" -}}
+{{- with resources.Get "images/jst-logo.png" -}}{{- $favicon = (. | fingerprint "sha256").RelPermalink -}}{{- end -}}
+<link rel="icon" href="{{ $favicon | default ("images/jst-logo.png" | relURL) }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ $favicon | default ("images/jst-logo.png" | relURL) }}">
 {{- /* Google Search Console ownership check. The value comes from Search
        Console's "HTML tag" verification method and is set in hugo.toml. Left
        empty it emits nothing, so the tag can never be half-configured. */ -}}

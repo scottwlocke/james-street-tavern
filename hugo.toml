@@ -6,6 +6,7 @@
 # bytes. Changing the repository name or moving to a custom domain means
 # changing this line and nothing else.
 baseURL = 'https://scottwlocke.github.io/james-street-tavern/'
+languageCode = 'en-us'
 locale = 'en-us'
 title = 'James Street Tavern'
 

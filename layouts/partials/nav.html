@@ -5,6 +5,7 @@
 {{- /* Excludes nonMenuSections (specials, events), so the dropdown lists only
      real menu sections. Computed once and reused by the drawer below. */ -}}
 {{ $menuSections := partial "menu-sections.html" . }}
+{{- $logo := resources.Get "images/jst-logo.png" | fingerprint "sha256" -}}
 <header class="nav-bar">
   <div class="container nav-inner">
     {{- /* The crest is the whole lockup — the wordmark and location line are
@@ -13,7 +14,7 @@
            are the intrinsic pixel size, which lets the browser reserve the box
            before the image loads; `.logo-img` scales it to --logo-clear. */ -}}
     <a href="{{ $home }}" class="logo">
-      <img class="logo-img" src="{{ "images/jst-logo.png" | relURL }}"
+      <img class="logo-img" src="{{ $logo.RelPermalink }}"
            width="287" height="265" alt="{{ .Site.Title }} — {{ default "Monroeville, PA" .Site.Params.location }}" decoding="async">
     </a>
 
@@ -56,7 +57,7 @@
            rather than announcing the same destination twice. Hidden below
            1024px, where the drawer replaces the desktop links. */ -}}
     <a href="{{ $home }}" class="logo logo-end" tabindex="-1" aria-hidden="true">
-      <img class="logo-img" src="{{ "images/jst-logo.png" | relURL }}"
+      <img class="logo-img" src="{{ $logo.RelPermalink }}"
            width="287" height="265" alt="" decoding="async">
     </a>
 

@@ -152,10 +152,11 @@
   {{- end -}}
   {{- /* logo and image are different things. The hero photo is the business;
          the crest is the mark. Using the first entry of the image list for
-         both meant `logo` pointed at the tavern photograph. Same literal the
-         nav, footer, head and 404 templates use. */ -}}
-  {{- $logo := "images/jst-logo.png" | absURL -}}
-  {{- $restaurant = merge $restaurant (dict "logo" $logo) -}}
+         both meant `logo` pointed at the tavern photograph. */ -}}
+  {{- with resources.Get "images/jst-logo.png" -}}
+    {{- $logo := (. | fingerprint "sha256").Permalink -}}
+    {{- $restaurant = merge $restaurant (dict "logo" $logo) -}}
+  {{- end -}}
   {{- with $images -}}
     {{- $restaurant = merge $restaurant (dict "image" .) -}}
   {{- end -}}
