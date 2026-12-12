@@ -57,6 +57,9 @@ enableGitInfo = true
   address = "1224 James St, Monroeville, PA 15146"
   phone = "412-824-8884"
   email = "info@jst-tavern.com"
+  # External profile. footer.html renders the Facebook row only while this is
+  # set, so removing the param removes the link rather than leaving a dead one.
+  facebook = "https://www.facebook.com/jstmonroeville"
 
   # ---- Address, split for schema (partials/jsonld.html) ----
   # `address` above stays the display string the footer and contact card print.

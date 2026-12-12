@@ -929,7 +929,8 @@ fixed set of pages, and extra breakpoints only add untested states.
 
 - Every interactive element clears 44×44px. Buttons are 44px tall; nav rows are
   44px; the hamburger is 44×44; the specials dots and pause button are 44×44 (§6);
-  the footer's phone and email are 44px rows.
+  the footer's phone and email are 44px rows, and the Facebook row that follows
+  them is a 44px target too.
 - Tap areas extend beyond the visible glyph where needed — nav links and the
   footer contact links use `min-height` rows rather than padding the text run.
 - The mobile drawer's links are 56px tall, above the 44px floor, because it is a
@@ -988,7 +989,7 @@ are separate entries, never buried in prose.
 | `mobile-drawer` | `.mobile-nav.open` | Full-canvas chalkboard, 56px rows, `Menu` heading above the list |
 | `section-band-wood` | `.section-wood` | Wood gradient + grain |
 | `help-band` | `.help-band` | Wood gradient, double gold rule |
-| `footer` | `.site-footer`, `.footer-bottom`, `.footer-contact`, `.footer-brand`, `.footer-logo`, `.footer-address` | `{colors.table-top}`. Crest (`--logo-clear`, §4, unfiltered, decorative `alt=""`) then the address, vertically centred as a pair, with phone and email hard right. The address (`.footer-address`) is a directions link, not plain text; it shares the phone/email colours and 44px target. No grid — the link columns were removed |
+| `footer` | `.site-footer`, `.footer-bottom`, `.footer-contact`, `.footer-brand`, `.footer-logo`, `.footer-address`, `.footer-social` | `{colors.table-top}`. Crest (`--logo-clear`, §4, unfiltered, decorative `alt=""`) then the address, vertically centred as a pair, with phone and email hard right. The address (`.footer-address`) is a directions link, not plain text; it shares the phone/email colours and 44px target. A Facebook row (`.footer-social`) follows the contact lines: an inline `currentColor` SVG mark plus the word, read from `params.facebook` so the row vanishes with the param. No grid — the link columns were removed |
 | `hero` | `.hero`, `.hero-media` | Warm grade, wood overlay, `{elev.vignette}` |
 | `hours-grid` | `.hours-grid`, `.hours-col` | Two-up hours, hairline rules |
 

@@ -1804,6 +1804,24 @@ a.card:hover .card-media.is-contain img {
   color: var(--chalk-gold);
 }
 
+/* The footer's only icon, and the site's only inline SVG: §5 ships no icon
+   assets, and the crest is a raster PNG that cannot be recoloured, so the
+   Facebook mark is filled with currentColor. It therefore inherits both
+   colours above — beer foam at rest, chalk gold on hover — and needs no state
+   rules of its own. The gap separates it from the word; the 44px min-height
+   gives the glyph a touch target (§11) without padding the text run. */
+.footer-social {
+  gap: var(--space-sm);
+  min-height: 44px;
+}
+
+.footer-social-icon {
+  display: block;
+  flex: 0 0 auto;
+  height: 20px;
+  width: auto;
+}
+
 .footer-bottom p {
   color: inherit;
   margin: 0;

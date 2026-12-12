@@ -30,13 +30,13 @@ The weeknight ritual. Monday Night Wings and Taco Tuesday give regulars a reason
 Confirmed:
 
 - Informational by design. No online ordering, no reservations, no accounts, no delivery integration.
-- Footer and nav links that still point to `#` are known placeholders awaiting real URLs — deliberate and tracked, not a defect.
+- Footer and nav links all resolve to real destinations; the external ones are Google Maps and Facebook, both opened in a new tab.
 - The menu is published as structured content: 8 menu sections, 45 items, plus 2 specials held outside the menu.
 - Bar and Kitchen hours are currently recorded as identical. `hugo.toml` flags this as worth confirming against the real roster rather than assuming it — an undecided fact, not an established one.
 
 Open decisions:
 
-- Which placeholder links get real destinations first (map, social, phone) is not decided.
+- Whether any channel beyond Facebook is wanted (Instagram, etc.) is undecided.
 
 ## Brand Commitments
 
