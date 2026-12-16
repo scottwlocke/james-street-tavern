@@ -39,14 +39,16 @@
   {{- $img := $item.Resources.GetMatch . -}}
   {{- if and $img (ne $img.MediaType.SubType "svg") -}}
     {{- with partial "dish-image.html" (dict "src" $img) -}}
-    <picture>
-      <source type="image/webp" srcset="{{ .webp }}" sizes="(min-width: 1024px) 480px, min(100vw - 48px, 480px)">
-      <img class="chalk-image"
-           src="{{ .fallback }}"
-           width="{{ .width }}" height="{{ .height }}"
-           alt="{{ $item.Title }} special"
-           loading="lazy" decoding="async">
-    </picture>
+    {{- $fb := $item.Params.facebook_url -}}
+    {{- if $fb }}<a class="chalk-image chalk-image-link" href="{{ $fb }}" target="_blank" rel="noopener" aria-label="See {{ $item.Title }} on Facebook">{{- else }}<div class="chalk-image">{{- end }}
+      <picture>
+        <source type="image/webp" srcset="{{ .webp }}" sizes="(min-width: 1024px) 480px, min(100vw - 48px, 480px)">
+        <img src="{{ .fallback }}"
+             width="{{ .width }}" height="{{ .height }}"
+             alt="{{ $item.Title }} special"
+             loading="lazy" decoding="async">
+      </picture>
+    {{- if $fb }}</a>{{- else }}</div>{{- end }}
     {{- end -}}
   {{- end -}}
 {{ end }}

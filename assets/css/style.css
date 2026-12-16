@@ -869,8 +869,13 @@ body.nav-open {
 /* Ensure the image fills its grid cell */
 .chalk-image picture,
 .chalk-image img {
+  display: block;
   width: 100%;
   height: auto;
+}
+a.chalk-image-link {
+  display: block;
+  text-decoration: none;
 }
 
 .chalk-kicker {
