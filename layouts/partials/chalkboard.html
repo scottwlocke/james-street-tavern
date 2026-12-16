@@ -63,10 +63,17 @@
     </ul>
   {{ end }}
 
+  {{ with $item.Content }}
+    <div class="chalk-lead">{{ . }}</div>
+  {{ end }}
+
   <p class="chalk-actions">
     <a class="btn btn-primary"
        href="tel:{{ replaceRE "[^0-9+]" "" ($item.Site.Params.phone | default "412-824-8884") }}">
       Call to Order
     </a>
+    {{ with $item.Params.facebook_url }}
+      <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener">See on Facebook</a>
+    {{ end }}
   </p>
 </div>
