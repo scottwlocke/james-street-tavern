@@ -60,22 +60,32 @@
 
         <div class="detail-panel">
           <div class="menu-header">
-            {{- /* The page's only <h1>. This template renders every dish and
-                   every special page (48 of them), and it used to emit the name
-                   as a <span>, which left those pages with no top-level heading
-                   at all — the only headings were the help band and the footer
-                   columns. `.menu-name` carries the display font, size, weight,
-                   letter-spacing and colour, so the element swap is invisible
-                   visually: `.detail-panel .menu-name` still wins on size and
-                   the class beats the bare `h1, h2, h3` rule in the reset.
+            <div class="menu-line">
+              {{- /* The page's only <h1>. This template renders every dish and
+                     every special page (48 of them), and it used to emit the name
+                     as a <span>, which left those pages with no top-level heading
+                     at all — the only headings were the help band and the footer
+                     columns. `.menu-name` carries the display font, size, weight,
+                     letter-spacing and colour, so the element swap is invisible
+                     visually: `.detail-panel .menu-name` still wins on size and
+                     the class beats the bare `h1, h2, h3` rule in the reset.
 
-                   The card grid keeps a <span> (menu-card.html): a card's
-                   accessible name is the whole link text, so a heading inside
-                   it would add a landmark per dish without naming anything the
-                   link does not already say. */ -}}
-            <h1 class="menu-name">{{ .Title }}</h1>
-            {{ with .Params.price }}
-              <span class="menu-price">{{ . }}</span>
+                     The card grid keeps a <span> (menu-card.html): a card's
+                     accessible name is the whole link text, so a heading inside
+                     it would add a landmark per dish without naming anything the
+                     link does not already say. */ -}}
+              <h1 class="menu-name">{{ .Title }}</h1>
+              {{ with .Params.price }}
+                <span class="menu-price">{{ . }}</span>
+              {{ end }}
+            </div>
+            {{ with .Params.second_title }}
+              <div class="menu-line">
+                <span class="menu-name">{{ . }}</span>
+                {{ with $.Params.second_price }}
+                  <span class="menu-price">{{ . }}</span>
+                {{ end }}
+              </div>
             {{ end }}
           </div>
           {{ with .Params.description }}

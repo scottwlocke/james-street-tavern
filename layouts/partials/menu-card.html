@@ -50,9 +50,19 @@
     </div>
   {{- end }}
   <div class="menu-header">
-    <span class="menu-name">{{ $item.Title }}</span>
-    {{ with $item.Params.price }}
-      <span class="menu-price">{{ . }}</span>
+    <div class="menu-line">
+      <span class="menu-name">{{ $item.Title }}</span>
+      {{ with $item.Params.price }}
+        <span class="menu-price">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ with $item.Params.second_title }}
+      <div class="menu-line">
+        <span class="menu-name">{{ . }}</span>
+        {{ with $item.Params.second_price }}
+          <span class="menu-price">{{ . }}</span>
+        {{ end }}
+      </div>
     {{ end }}
   </div>
   {{ with $item.Params.description }}

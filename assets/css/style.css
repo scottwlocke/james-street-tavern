@@ -1347,10 +1347,16 @@ a.card:hover .card-cta::after {
 
 .menu-header {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-lg) 0;
+}
+
+.menu-line {
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: var(--space-lg) var(--space-lg) 0;
 }
 
 .menu-name {
@@ -1453,9 +1459,11 @@ a.card:hover .card-media.is-contain img {
 
 .detail-panel .menu-header {
   padding: 0;
-  align-items: center;
   margin-bottom: var(--space-lg);
-  flex-wrap: wrap;
+}
+
+.detail-panel .menu-line {
+  align-items: center;
 }
 
 .detail-panel .menu-name {
