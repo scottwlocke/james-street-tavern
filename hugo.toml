@@ -163,6 +163,7 @@ enableGitInfo = true
     eggrolls = "Homemade, deep fried. Buffalo or pepperoni."
     stromboli = "Rolled and baked. Mozz and provolone."
     salads = "Cold plates, crisp greens, house dressing."
+    desserts = "Something sweet to finish."
 
   # ---- Opening hours ----
   # Written once, in the shape schema.org needs, then rendered twice:
