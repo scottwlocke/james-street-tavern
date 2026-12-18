@@ -1383,6 +1383,17 @@ a.card:hover .card-cta::after {
   white-space: nowrap;
 }
 
+.menu-line.is-secondary .menu-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--honey-oak);
+}
+
+.menu-line.is-secondary .menu-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
 .menu-desc {
   padding: var(--space-sm) var(--space-lg) var(--space-lg);
   font-size: 1rem;
@@ -1477,6 +1488,15 @@ a.card:hover .card-media.is-contain img {
 
 .detail-panel .menu-price {
   font-size: 2.5rem;
+}
+
+.detail-panel .menu-line.is-secondary .menu-name {
+  font-size: 1.5rem;
+  color: var(--honey-oak);
+}
+
+.detail-panel .menu-line.is-secondary .menu-price {
+  font-size: 1.75rem;
 }
 
 .detail-panel .menu-desc {
