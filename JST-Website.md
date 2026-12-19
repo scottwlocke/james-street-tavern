@@ -52,6 +52,7 @@ strategy, §17 component inventory, §18 do's and don'ts, §19 iteration guide.
   param. Bundling is required: a flat `<item>.md` has no resources, so its `<img>`
   is silently skipped. **All 45 items are bundles today.**
 - Item front matter (TOML):
+
   ```toml
   +++
   title = "Classic Margherita"
@@ -60,6 +61,7 @@ strategy, §17 component inventory, §18 do's and don'ts, §19 iteration guide.
   weight = 10   # sort order within the section
   +++
   ```
+
 - The homepage renders every menu section via `layouts/partials/menu-sections.html`
   (the single source of truth for the section list), in `weight` order.
 
@@ -96,7 +98,7 @@ pages can be added there later without appearing as menu categories.
 
 ## 4. Layout Architecture
 
-```
+```txt
 layouts/
 ├── index.html              # Homepage: hero → specials chalkboard → menu sections → contact
 ├── section.html            # A menu section's full listing (e.g. /pizza/)
@@ -214,7 +216,7 @@ static/
 | `address` | 1224 James St, Monroeville, PA 15146 — the display string the footer and contact card print |
 | `streetAddress` / `addressLocality` / `addressRegion` / `postalCode` / `addressCountry` | The same address split into parts for schema.org `PostalAddress` (`jsonld.html`); must stay consistent with `address` |
 | `phone` | 412-824-8884 |
-| `email` | info@jst-tavern.com |
+| `email` | <info@jst-tavern.com> |
 | `latitude` / `longitude` | 40.419373 / -79.808284 — read from the Maps embed; used only for `LocalBusiness.geo` |
 | `priceCurrency` | `USD` — so the schema never hardcodes a currency |
 | `priceRange` | `$$` — the `$`-band Google expects for local businesses |

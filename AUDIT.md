@@ -20,7 +20,7 @@ Build under test at audit time: `hugo` (extended 0.167, `baseURL` from `hugo.tom
 ## Audit Health Score
 
 | # | Dimension | Score | Key Finding |
-|---|-----------|-------|-------------|
+| --- | ----------- | ------- | ------------- |
 | 1 | Accessibility | **3** | All AA contrast passes; no skip link, drawer focus can leave behind the open panel |
 | 2 | Performance | **3** | 9.5 MB dead PNGs in the deploy; unminified CSS/JS; 260 KB single-size hero |
 | 3 | Responsive Design | **3** | 2 breakpoints, 44 px+ targets, no overflow hacks; gestures untested (no browser) |
