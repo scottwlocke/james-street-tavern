@@ -17,7 +17,7 @@
       <div class="card-grid">
         {{- /* Featured sections only on the homepage; the full section list
                remains available on /menu/ and in the mobile drawer. */ -}}
-        {{ range first 4 $pages }}
+        {{ range first 3 $pages }}
           {{ partial "section-card.html" (dict "page" .) }}
         {{ end }}
       </div>

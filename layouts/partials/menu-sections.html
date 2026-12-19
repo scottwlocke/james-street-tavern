@@ -11,4 +11,5 @@
 {{- range $exclude -}}
   {{- $pages = where $pages "Section" "ne" . -}}
 {{- end -}}
+{{- $pages = $pages.ByWeight -}}
 {{- return $pages -}}
