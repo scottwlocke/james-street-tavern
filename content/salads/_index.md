@@ -1,6 +1,7 @@
 +++
 title = "Salads"
 weight = 80
+description = "Cold plates, crisp greens, house dressing."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

@@ -1,6 +1,7 @@
 +++
 title = "Hoagies & Sandwiches"
 weight = 50
+description = "Steaks, sausage and cold cuts on bread."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

@@ -1,6 +1,7 @@
 +++
 title = "Wings"
 weight = 20
+description = "Jumbo whole wings, tossed in house sauce."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

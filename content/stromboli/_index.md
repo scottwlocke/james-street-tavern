@@ -1,6 +1,7 @@
 +++
 title = "Stromboli"
 weight = 70
+description = "Rolled and baked. Mozz and provolone."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

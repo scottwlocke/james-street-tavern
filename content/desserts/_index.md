@@ -1,6 +1,7 @@
 +++
 title = "Desserts"
 weight = 90
+description = "Something sweet to finish."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

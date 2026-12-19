@@ -146,24 +146,12 @@ enableGitInfo = true
   menuIntro = "Everything's made to order. If it's on the board, we've got it."
   helpBandText = "Got a big party coming, or a question about catering? Give us a call — we'll sort you out."
 
-  # Section blurbs for the card grid, ordered by section weight so this list
-  # reads in the same order the homepage renders them. These are the fallback,
-  # not the first choice: layouts/partials/blurb.html resolves a blurb as the
+  # Section blurbs for the homepage cards. Descriptions now live in each
+  # section's _index.md front matter (`description`); this table remains as an
+  # optional fallback. layouts/partials/blurb.html resolves a blurb as the
   # page's own `description` (which already covers `summary`), then this table,
-  # then a special's `lead`. A section listed here with no `description` in
-  # front matter therefore always shows its blurb below — in the card *and* in
-  # the meta description, which is what keeps the two from quoting different
-  # text for the same section.
+  # then a special's `lead`, so the card and meta description stay in sync.
   [params.sections]
-    pizza = "Pizza that you'll love straight from the oven."
-    wings = "Jumbo whole wings, tossed in house sauce."
-    appetizers = "Baskets, rings and sticks. Pass them around."
-    burgers = "Half-pound Angus patties. Fries on the side."
-    hoagies-sandwiches = "Steaks, sausage and cold cuts on bread."
-    eggrolls = "Homemade, deep fried. Buffalo or pepperoni."
-    stromboli = "Rolled and baked. Mozz and provolone."
-    salads = "Cold plates, crisp greens, house dressing."
-    desserts = "Something sweet to finish."
 
   # ---- Opening hours ----
   # Written once, in the shape schema.org needs, then rendered twice:

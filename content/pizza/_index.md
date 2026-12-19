@@ -1,6 +1,7 @@
 +++
 title = "Pizza"
 weight = 10
+description = "Pizza that you'll love straight from the oven."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever

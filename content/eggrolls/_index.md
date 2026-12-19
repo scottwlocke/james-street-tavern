@@ -1,6 +1,7 @@
 +++
 title = "Eggrolls"
 weight = 60
+description = "Homemade, deep fried. Buffalo or pepperoni."
 
 # Dish photos live in the item bundles now, and a bundle resource is copied
 # into public/ verbatim unless a template uses it. The photos are only ever
