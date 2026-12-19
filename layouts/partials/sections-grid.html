@@ -6,20 +6,26 @@
         <span class="section-kicker">{{ default "The Chalkboard" .Site.Params.menuKicker }}</span>
         <h2 class="section-title">{{ default "What's On Today" .Site.Params.menuTitle }}</h2>
         <p class="section-intro">{{ default "Everything's made to order. If it's on the board, we've got it." .Site.Params.menuIntro }}</p>
-        {{- /* The homepage lists the eight sections only; the itemised menu
-               lives on its own page so this stays a landing page. */ -}}
+        {{- /* Full Menu is the primary menu path, especially on mobile: the
+               homepage keeps a few featured section cards for quick browsing,
+               but the complete itemised board lives on /menu/. */ -}}
         {{ with .Site.GetPage "/menu" }}
-          <a class="btn btn-outline" href="{{ .RelPermalink }}">See the full menu</a>
+          <a class="btn btn-gold" href="{{ .RelPermalink }}">See the Full Menu</a>
         {{ end }}
       </div>
 
       <div class="card-grid">
-        {{- /* Each card resolves its own blurb through partials/blurb.html, so
-               there is no blurbs map to thread through here any more. */ -}}
-        {{ range $pages }}
+        {{- /* Featured sections only on the homepage; the full section list
+               remains available on /menu/ and in the mobile drawer. */ -}}
+        {{ range first 4 $pages }}
           {{ partial "section-card.html" (dict "page" .) }}
         {{ end }}
       </div>
+      {{ with .Site.GetPage "/menu" }}
+        <p class="section-actions">
+          <a class="btn btn-outline" href="{{ .RelPermalink }}">Browse all menu sections</a>
+        </p>
+      {{ end }}
     </div>
   </section>
 {{ end }}

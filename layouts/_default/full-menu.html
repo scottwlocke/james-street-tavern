@@ -1,8 +1,8 @@
 {{ define "main" }}
-  {{- /* The whole board on one page. The homepage deliberately shows only the
-         eight top-level sections; the itemised menu lives here so the landing
+  {{- /* The whole board on one page. The homepage deliberately shows only a
+         few featured sections; the itemised menu lives here so the landing
          page stays a landing page. `.Site.Sections` is the same set the
-         homepage section grid and the nav dropdown render, so this page can
+         homepage section grid and the nav render, so this page can
          never drift out of sync with them. */ -}}
   {{ $sections := partial "menu-sections.html" . }}
 
@@ -19,6 +19,15 @@
           <div class="section-intro">{{ . }}</div>
         {{ end }}
       </div>
+
+      <nav class="menu-jump" aria-label="Menu sections">
+        <p class="menu-jump-label">Jump to a section</p>
+        <ul class="menu-jump-list">
+          {{ range $sections }}
+            <li><a class="menu-jump-link" href="#{{ .Section }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
 
       {{ range $sections }}
         {{ partial "menu-section.html" (dict "section" .) }}

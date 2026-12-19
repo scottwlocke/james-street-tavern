@@ -51,13 +51,12 @@
              edit that was meant to replace it. */ -}}
       {{ with .Site.Params.heroDescription }}<p class="hero-description">{{ . }}</p>{{ end }}
       <div class="hero-actions">
-        {{- /* Used to be href="#menu", which pointed at the itemised grid that
-               used to live on the homepage. That grid is now the Full Menu
-               page, so resolve it rather than hardcoding the path. */ -}}
+        {{- /* Full Menu is the primary mobile/decision path. */ -}}
         {{ with .Site.GetPage "/menu" }}
-          <a href="{{ .RelPermalink }}" class="btn btn-gold">See the Board</a>
+          <a href="{{ .RelPermalink }}" class="btn btn-gold">View Full Menu</a>
         {{ end }}
-        <a href="#contact" class="btn btn-outline">Call Us</a>
+        <a href="tel:{{ replaceRE "[^0-9+]" "" (.Site.Params.phone | default "412-824-8884") }}" class="btn btn-outline">Call Now</a>
+        <a href="#contact" class="btn btn-outline">Directions & Hours</a>
       </div>
     </div>
   </div>

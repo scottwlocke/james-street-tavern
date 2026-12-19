@@ -71,12 +71,10 @@
 </header>
 
 <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
-  {{- /* This is now the ONLY place the section-by-section list appears, since the
-         desktop "Menu" dropdown is gone. It carries Home, Full Menu, Specials,
-         Events, every menu section in weight order, and Contact — driven by the
-         same $menuSections partial as before, so nothing is filtered out here and
-         no progressive disclosure is needed: on a phone the whole list fits in
-         the drawer and a nested submenu would only add taps. */ -}}
+  {{- /* Mobile-first: the drawer leads with the top tasks (full menu,
+         specials, events, contact) and collapses the section-by-section list
+         so phone users are not met with 9 taxonomy links before food. The full
+         section list remains one tap away here and on /menu/. */ -}}
   <p class="mobile-nav-heading">Menu</p>
   <ul class="mobile-nav-links">
     <li><a href="{{ $home }}">Home</a></li>
@@ -89,9 +87,19 @@
     {{ with $events }}
       <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
     {{ end }}
-    {{ range $menuSections }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-    {{ end }}
     <li><a href="{{ $home }}#contact">Contact</a></li>
+    <li class="mobile-nav-sections">
+      <details>
+        <summary class="mobile-nav-summary">Browse menu sections</summary>
+        <ul class="mobile-nav-sublist">
+          {{ range $menuSections }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+          {{ with $fullMenu }}
+            <li><a href="{{ .RelPermalink }}">See all on Full Menu</a></li>
+          {{ end }}
+        </ul>
+      </details>
+    </li>
   </ul>
 </div>
