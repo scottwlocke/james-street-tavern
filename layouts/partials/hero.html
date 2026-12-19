@@ -45,7 +45,7 @@
   <div class="container">
     <div class="hero-copy">
       <span class="hero-kicker">{{ default "Your Neighborhood Tavern" .Site.Params.heroKicker }}</span>
-      <h1>{{ default "Come Hungry. Leave Happy." .Site.Params.heroTitle }}</h1>
+      <h1>{{ replace (default "Come Hungry. Leave Happy." .Site.Params.heroTitle) ". " ".<br>" | safeHTML }}</h1>
       {{- /* heroDescription is the single source for this sentence. No literal
              fallback here: a stale copy in a template would outlive the config
              edit that was meant to replace it. */ -}}
