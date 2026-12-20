@@ -91,7 +91,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Restore Hugo cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/hugo_cache
           key: hugo-${{ runner.os }}-${{ env.HUGO_VERSION }}-${{ hashFiles('hugo.toml', 'assets/**', 'content/**') }}
