@@ -60,6 +60,12 @@ enableGitInfo = true
   # set, so removing the param removes the link rather than leaving a dead one.
   facebook = "https://www.facebook.com/jstmonroeville"
 
+  # Google Maps business listing. Used as schema.org hasMap (and as a
+  # business-identity signal) so search engines can reconcile this site with the
+  # Google Business Profile. The CID comes from the place ID embedded in the
+  # map iframe in partials/contact.html; update both if the listing changes.
+  googleMap = "https://www.google.com/maps?cid=4039488770938900871"
+
   # ---- Address, split for schema (partials/jsonld.html) ----
   # `address` above stays the display string the footer and contact card print.
   # schema.org PostalAddress wants the parts separate, and re-parsing that string

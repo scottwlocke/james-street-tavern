@@ -133,6 +133,22 @@
     {{- $restaurant = merge $restaurant (dict "servesCuisine" .) -}}
   {{- end -}}
 
+  {{- /* Business identity signals. sameAs links this Restaurant node to the
+         business's real-world profiles (social/listings) so search engines can
+         reconcile them as the same entity. hasMap points at the Google Maps
+         business listing. Both are config-driven; an empty/missing value emits
+         nothing rather than an empty claim. */ -}}
+  {{- $sameAs := slice -}}
+  {{- with $cfg.facebook -}}
+    {{- $sameAs = $sameAs | append . -}}
+  {{- end -}}
+  {{- with $sameAs -}}
+    {{- $restaurant = merge $restaurant (dict "sameAs" .) -}}
+  {{- end -}}
+  {{- with $cfg.googleMap -}}
+    {{- $restaurant = merge $restaurant (dict "hasMap" .) -}}
+  {{- end -}}
+
   {{- /* The hero photo, through the same derivative pipe hero.html renders
          with: the URL in the schema then names a file the build actually
          publishes and that is fingerprinted, so a re-encoded photo never keeps
