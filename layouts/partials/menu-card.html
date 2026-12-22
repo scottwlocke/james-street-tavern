@@ -30,7 +30,7 @@
        below its last line, which reads as a card that lost its picture rather
        than as a card that never had one. Sizing to content trades ragged
        bottoms in the row for no hole in the card. */ -}}
-<a class="card{{ if not $image }} is-text{{ end }}" href="{{ $item.RelPermalink }}">
+<div class="card{{ if not $image }} is-text{{ end }}">
   {{- with $image }}
     <div class="card-media{{ if eq $item.Params.imagefit "contain" }} is-contain{{ end }}">
       {{- /* `sizes` is the card's real width at each of the three grid states
@@ -68,5 +68,4 @@
   {{ with $item.Params.description }}
     <p class="menu-desc">{{ . }}</p>
   {{ end }}
-  <span class="card-action" aria-hidden="true">View details</span>
-</a>
+</div>
